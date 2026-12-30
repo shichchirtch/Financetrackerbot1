@@ -9,7 +9,25 @@ import {setIncome} from "../features/incomes/incomesSlice";
 
 export default function MonthsBoardForIncomes() {
     const dispatch = useDispatch()
-    const user_id =  useSelector(state => state.user.account?.user_id)
+    const user_id = useSelector(state => state.user.account?.user_id)
+
+    const currentYear = new Date().getFullYear()
+
+    const [selectedYear, setSelectedYear] = useState(currentYear)
+
+    const canGoBack = selectedYear > 2026
+
+    const canGoForward =
+        selectedYear < currentYear ||
+        (selectedYear === currentYear && new Date().getMonth() === 11)
+
+    const nextYear = () => {
+        setSelectedYear(year => year + 1)
+    }
+
+    const prevYear = () => {
+        setSelectedYear(year => year - 1)
+    }
 
     const dohodList = useSelector(
         state => state.incomesUser.dohodList
@@ -56,11 +74,27 @@ export default function MonthsBoardForIncomes() {
     if (!activeMonth) {
         return (
             <div>
-                <h2 className="mt-8 text-[30px] font-bold text-gray-100 flex justify-center">
-                    2026
-                </h2>
+                <div className="flex items-center justify-center gap-8 mt-8">
+                    {canGoBack && (
+                        <button onClick={prevYear}>
+                            ◀
+                        </button>
+                    )}
 
-                <MonthsGrid onSelect={setActiveMonth}/>
+                    <h2 className="text-[30px] font-bold text-gray-100">
+                        {selectedYear}
+                    </h2>
+
+                    {canGoForward && (
+                        <button onClick={nextYear}>
+                            ▶
+                        </button>
+                    )}
+                </div>
+
+                <MonthsGrid
+                    year={selectedYear}
+                    onSelect={setActiveMonth}/>
 
                 <div className="flex justify-center">
                     <ButtonBack/>

@@ -470,19 +470,23 @@ bez_nazwanija = {
     'tr': 'Başlıksız'
 }
 
-monthDict = {
-    '2026-01': 'January 2026',
-    '2026-02': 'February 2026',
-    '2026-03': 'March 2026',
-    '2026-04': 'April 2026',
-    '2026-05': 'Mai 2026',
-    '2026-06': 'June 2026',
-    '2026-07': 'July 2026',
-    '2026-08': 'August 2026',
-    '2026-09': 'September 2026',
-    '2026-10': 'October 2026',
-    '2026-11': 'November 2026',
-    '2026-12': 'December 2026'}
+# monthDict = {
+#     '2026-01': 'January 2026',
+#     '2026-02': 'February 2026',
+#     '2026-03': 'March 2026',
+#     '2026-04': 'April 2026',
+#     '2026-05': 'Mai 2026',
+#     '2026-06': 'June 2026',
+#     '2026-07': 'July 2026',
+#     '2026-08': 'August 2026',
+#     '2026-09': 'September 2026',
+#     '2026-10': 'October 2026',
+#     '2026-11': 'November 2026',
+#     '2026-12': 'December 2026'}
+
+def format_month(month: str) -> str:
+    date = datetime.strptime(month, "%Y-%m")
+    return date.strftime("%B %Y")
 
 
 async def build_expense_report(redis_db, user_id: int, month: str, lan: str, total: float) -> dict:
@@ -519,7 +523,7 @@ async def build_expense_report(redis_db, user_id: int, month: str, lan: str, tot
         grouped[e["category"]].append(e)
 
     # заголовок
-    message = f"<b>📊 {report_for[lan]} {monthDict[month]}</b>\n\n"
+    message = f"<b>📊 {report_for[lan]} {format_month(month)}</b>\n\n"
 
     for category in categories:
 

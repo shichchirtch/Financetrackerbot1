@@ -121,20 +121,33 @@ const back_dict = {
 }
 
 
-const monthDict = {
-    '2026-01': 'January 2026',
-    '2026-02': 'February 2026',
-    '2026-03': 'March 2026',
-    '2026-04': 'April 2026',
-    '2026-05': 'Mai 2026',
-    '2026-06': 'June 2026',
-    '2026-07': 'July 2026',
-    '2026-08': 'August 2026',
-    '2026-09': 'September 2026',
-    '2026-10': 'October 2026',
-    '2026-11': 'November 2026',
-    '2026-12': 'December 2026'
+// const monthDict = {
+//     '2026-01': 'January 2026',
+//     '2026-02': 'February 2026',
+//     '2026-03': 'March 2026',
+//     '2026-04': 'April 2026',
+//     '2026-05': 'Mai 2026',
+//     '2026-06': 'June 2026',
+//     '2026-07': 'July 2026',
+//     '2026-08': 'August 2026',
+//     '2026-09': 'September 2026',
+//     '2026-10': 'October 2026',
+//     '2026-11': 'November 2026',
+//     '2026-12': 'December 2026'
+// }
+
+function formatMonth(month) {
+    const [year, monthNumber] = month.split('-').map(Number)
+
+    const date = new Date(Date.UTC(year, monthNumber - 1, 1))
+
+    return new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+    }).format(date)
 }
+
 
 export default function BalancePage() {
     const {month} = useParams()
@@ -319,7 +332,7 @@ export default function BalancePage() {
         <div className="w-full max-w-[420px] mx-auto p-4 text-slate-100">
 
             <div className="text-xl font-semibold text-center mb-2">
-                {monthDict[month] ?? month}
+                {formatMonth(month)}
             </div>
 
             <h1 className="text-xl font-semibold text-center mb-4">

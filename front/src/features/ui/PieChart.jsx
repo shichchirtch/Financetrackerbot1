@@ -1,4 +1,4 @@
-import { Pie } from "react-chartjs-2";
+import {Pie} from "react-chartjs-2";
 import {
     Chart as ChartJS,
     ArcElement,
@@ -9,7 +9,7 @@ import {
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 
-export default function ExpensesPie({ grouped, itog }) {
+export default function ExpensesPie({grouped, itog}) {
 
     const labels = Object.keys(grouped);
     const values = Object.values(grouped).map(v => v.total);
@@ -47,7 +47,7 @@ export default function ExpensesPie({ grouped, itog }) {
     const options = {
         plugins: {
             legend: {
-                display: false, // ⬅️ ВАЖНО: отключаем встроенную легенду
+                display: false,
             },
             tooltip: {
                 titleColor: "#fff",
@@ -56,6 +56,9 @@ export default function ExpensesPie({ grouped, itog }) {
             },
         },
         maintainAspectRatio: false,
+        layout: {
+            padding: 5,
+        },
     };
 
     const total = values.reduce((a, b) => a + b, 0);
@@ -63,8 +66,8 @@ export default function ExpensesPie({ grouped, itog }) {
     return (
         <div className="flex flex-col items-center">
             {/* Диаграмма */}
-            <div className="w-[260px] h-[260px]">
-                <Pie data={data} options={options} />
+            <div className="w-full max-w-[260px] aspect-square mx-auto">
+                <Pie data={data} options={options}/>
             </div>
 
             {/* Кастомная легенда */}
@@ -87,7 +90,7 @@ export default function ExpensesPie({ grouped, itog }) {
             </ul>
             <div>
                 <br/>
-                <p>$ Total :  {itog}</p>
+                <p>$ Total : {itog}</p>
             </div>
 
         </div>
